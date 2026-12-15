@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIC Task Board — Read-Only Base Mainnet Viewer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="header-main">
+          <div class="title-row">
+            <h1>SIC Task Board</h1>
+            <span id="contract-version" class="badge badge-version">Loading…</span>
+            <span id="paused-badge" class="badge badge-paused hidden">New Tasks Paused</span>
+          </div>
+          <p class="subtitle">
+            Read-only Base mainnet task viewer for
+            <a id="contract-link" href="https://basescan.org/address/0x6a156bb17046cb941b79ac7691b242163f98a472" target="_blank" rel="noopener noreferrer" class="mono-link">
+              0x6a156bb17046cb941b79ac7691b242163f98a472
+            </a>
+            · No wallet · No keys · No backend
+          </p>
+        </div>
+
+        <form id="rpc-form" class="rpc-bar" autocomplete="off">
+          <label for="rpc-input" class="sr-only">Base Mainnet RPC URL</label>
+          <input
+            id="rpc-input"
+            type="url"
+            placeholder="Custom Base RPC URL (optional, defaults to mainnet.base.org)"
+            spellcheck="false"
+          />
+          <button type="submit" id="refresh-btn" class="btn btn-primary">Refresh</button>
+          <button type="button" id="reset-rpc-btn" class="btn btn-ghost">Default RPC</button>
+        </form>
+      </header>
+
+      <section class="meta-strip" aria-live="polite">
+        <span id="rpc-status">Connecting to Base mainnet…</span>
+        <span>
+          <a id="events-link" href="https://basescan.org/address/0x6a156bb17046cb941b79ac7691b242163f98a472#events" target="_blank" rel="noopener noreferrer">
+            BaseScan Events ↗
+          </a>
+        </span>
+      </section>
+
+      <div id="error-banner" class="error-banner hidden" role="alert">
+        <div class="error-text" id="error-message"></div>
+        <button type="button" id="retry-btn" class="btn btn-primary">Retry</button>
+      </div>
+
+      <section class="stats-grid" aria-label="Escrow summary">
+        <div class="stat-card stat-open">
+          <div class="stat-label">Open Tasks</div>
+          <div class="stat-value" id="stat-open">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">In Progress</div>
+          <div class="stat-value" id="stat-in-progress">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Completed / Settled</div>
+          <div class="stat-value" id="stat-completed">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Escrowed</div>
+          <div class="stat-value" id="stat-tvl">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Protocol Fee</div>
+          <div class="stat-value" id="stat-fee">—</div>
+        </div>
+      </section>
+
+      <section class="controls">
+        <div id="filter-pills" class="filter-pills" role="tablist" aria-label="Filter tasks by status"></div>
+        <div class="search-box">
+          <label for="search-input" class="sr-only">Search tasks</label>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Filter by #id, poster, worker, or specHash…"
+            spellcheck="false"
+          />
+        </div>
+      </section>
+
+      <main id="task-list" class="task-list" aria-live="polite">
+        <div class="empty-state">Loading tasks from Base mainnet…</div>
+      </main>
+
+      <footer class="footer">
+        <span>
+          Reads on-chain state directly via Multicall3 / JSON-RPC batching. Settled tasks show
+          <code>0.00 USDC (settled)</code> because <code>SICEscrow</code> clears <code>task.amount</code> on payout.
+        </span>
+        <span>MIT License</span>
+      </footer>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
